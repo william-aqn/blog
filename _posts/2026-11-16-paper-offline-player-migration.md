@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Как перенести профили Paper в offline-режим, если в мире уже играли"
+title: "Как перенести профили Minecraft Paper в offline-режим, если в мире уже играли"
 description: "Перенос инвентарей, прав и питомцев при смене UUID на сервере Paper. Скрипт для Linux создаёт копию мира, которую можно проверить и подключить в Crafty."
 tags: minecraft paper crafty tlauncher authme uuid essentialsx luckperms
 llms: true
 ai: true
 ---
 
-# Как перенести профили Paper в offline-режим, если в мире уже играли
+# Как перенести профили Minecraft Paper в offline-режим, если в мире уже играли
 
 Minecraft хранит инвентарь по UUID игрока. В нашей схеме с прямым подключением к Paper после перехода в offline-режим игровой UUID вычисляется из строки `OfflinePlayer:<ник>` с учётом регистра.
 
