@@ -1,7 +1,7 @@
 ---
 layout: hacker
 title: "Crimson.Lab / Minecraft"
-description: "Статус Minecraft-сервера"
+description: "Выживание и творческий мир Crimson. Адреса серверов Minecraft Java, онлайн и инструкции для входа и строительства с мебелью."
 permalink: /minecraft-server.html
 noindex: true
 canonical_url: https://x-crm.in/minecraft-server.html
@@ -17,35 +17,51 @@ canonical_url: https://x-crm.in/minecraft-server.html
 </template>
 {% endif %}
 
-<section id="minecraft-server" data-proxy-base="{{ site.amc_proxy_base }}" data-default-icon="{{ '/assets/images/mc-default-icon.svg?v=' | append: site.github.build_revision | relative_url }}">
+<section id="minecraft-server" data-proxy-base="{{ site.amc_proxy_base }}">
+    <h1 class="mc-page-title">Серверы Minecraft</h1>
     <div id="mc-servers" class="mc-servers">
-        <p class="mc-state">Загрузка статуса…</p>
+        {% for server in site.data.minecraft_servers %}
+        {% capture address %}{{ site.minecraft_address }}:{{ server.port }}{% endcapture %}
+        <section class="mc-connect mc-game" id="{{ server.key }}" data-server-id="{{ server.id }}">
+            <header class="mc-game__header">
+                <img class="mc-card__icon" alt="" width="56" height="56" src="{{ '/assets/images/mc-default-icon.svg' | relative_url }}">
+                <div class="mc-card__body">
+                    <h2 class="mc-card__title">{{ server.title }}</h2>
+                    <div class="mc-card__meta">Статус пока неизвестен</div>
+                </div>
+            </header>
+            <div class="mc-connect__addr-label" aria-live="polite">Адрес для подключения</div>
+            <div class="mc-connect__addr-row">
+                <button type="button" class="mc-connect__addr mc-copy" title="Скопировать адрес сервера «{{ server.title }}»"><span>{{ address }}</span></button>
+                {% if server.key == 'survival' and site.bluemap_url %}
+                <button type="button" class="mc-map-btn" id="mc-map-btn" title="Посмотреть карту" aria-label="Посмотреть карту" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></button>
+                {% endif %}
+            </div>
+
+            <ol class="mc-connect__steps">
+                <li>Запусти Minecraft Java <a class="mc-version-link" href="https://ru.minecraft.wiki/w/{{ server.version }}_(Java_Edition)" target="_blank" rel="nofollow noopener">{{ server.version }}</a> через официальный лаунчер или TLauncher.</li>
+                <li>Нажми на адрес выше, открой «Сетевая игра» → «Добавить сервер» и вставь его в поле «Адрес сервера».</li>
+                <li>Сохрани сервер под именем «{{ server.title }}» и нажми «Подключиться».</li>
+            </ol>
+            {% if server.key == 'creative' %}
+            <div class="mc-connect__note">
+                <h3 class="mc-connect__note-title">Как поставить мебель</h3>
+                <p>Открой каталог командой <code>/furniture</code>. Выбери диван (Red Sofa), компьютерный стол (Office Computer Desk) или тумбочку (Bedside Table). Возьми предмет в руку и нажми правой кнопкой на верхнюю грань твёрдого блока.</p>
+                <p>Правый клик по мебели позволяет сесть, открыть ящик или включить экран. Чтобы повернуть свою мебель, зажми Shift и нажми правую кнопку. Чтобы убрать её, зажми Shift и нажми левую. Мебель видна в обычном Minecraft без ресурспака.</p>
+            </div>
+            {% else %}
+            <p class="mc-game__description">Добывай ресурсы и строй в общем мире выживания. Здесь сохраняются твои постройки и инвентарь. В творческом мире у тебя отдельный инвентарь.</p>
+            {% endif %}
+        </section>
+        {% endfor %}
     </div>
 
     <div class="mc-connect">
-        <h2 class="mc-connect__title">Как подключиться</h2>
-
-        <div class="mc-connect__addr-label" id="mc-addr-label">Адрес сервера</div>
-        <div class="mc-connect__addr-row">
-            <button type="button" class="mc-connect__addr" id="mc-addr" title="Нажми, чтобы скопировать"><span>{{ site.minecraft_address }}</span></button>
-            {% if site.bluemap_url %}
-            <button type="button" class="mc-map-btn" id="mc-map-btn" title="Посмотреть карту" aria-label="Посмотреть карту" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></button>
-            {% endif %}
-        </div>
-
-        <ol class="mc-connect__steps">
-            <li>Открой Minecraft Java (версия <a id="mc-version" class="mc-version-link" href="https://ru.minecraft.wiki/w/26.1.2_(Java_Edition)" target="_blank" rel="nofollow noopener">26.1.2</a>)</li>
-            <li>«Сетевая игра» → «Добавить сервер»</li>
-            <li>Вставь адрес: {{ site.minecraft_address }}</li>
-            <li>Жми «Подключиться»</li>
-        </ol>
-
-        <div class="mc-connect__note">
-            <div class="mc-connect__note-title">А пароль?</div>
-            <p class="mc-connect__note-lead">При входе само появится окошко с паролем — в чат ничего писать не надо.</p>
-            <div class="mc-connect__row"><span class="mc-connect__tag">1-й раз</span><span>придумай пароль и повтори его. Обязательно запомни!</span></div>
-            <div class="mc-connect__row"><span class="mc-connect__tag">потом</span><span>просто вводи свой пароль в этом окне при каждом заходе.</span></div>
-        </div>
+        <h2 class="mc-connect__title">Вход с официального лаунчера и TLauncher</h2>
+        <p>Для ника, привязанного к лицензии, войди в лаунчере в свою учётную запись Microsoft. При входе с обычным ником TLauncher появится окно AuthMe. Используй свой ник с привычным регистром букв.</p>
+        <div class="mc-connect__row"><span class="mc-connect__tag">Первый вход</span><span>Если появилось окно регистрации, придумай пароль и введи его дважды прямо в окне игры.</span></div>
+        <div class="mc-connect__row"><span class="mc-connect__tag">Повторный вход</span><span>В окне входа введи свой пароль.</span></div>
+        <p>Если ты играл в выживании до открытия творческого сервера, на новом сервере действует твой прежний пароль. Дальше каждый сервер отдельно хранит новые регистрации и изменения паролей.</p>
     </div>
 
     <div class="mc-download">
@@ -79,7 +95,7 @@ canonical_url: https://x-crm.in/minecraft-server.html
 
     {% if site.data.minecraft_plugins %}
     <div class="mc-plugins">
-        <h2 class="mc-plugins__title">Установленные плагины на сервере</h2>
+        <h2 class="mc-plugins__title">Установленные плагины</h2>
         <ul class="mc-plugins__list">
             {% for plugin in site.data.minecraft_plugins %}
             {% capture chip %}<span class="mc-plugins__name">{{ plugin.name }}</span>{% if plugin.desc %}<span class="mc-plugins__desc">{{ plugin.desc }}</span>{% endif %}{% endcapture %}

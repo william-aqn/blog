@@ -106,13 +106,21 @@ html.mc-map-active .mc-map-close {
   gap: $card-gap;
 }
 
-.mc-card {
+.mc-game__header {
   display: flex;
   align-items: center;
   gap: $card-gap;
-  padding: 16px;
-  border: 1px dashed $card-border;
-  background: $card-bg;
+  margin-bottom: $card-gap;
+}
+
+.mc-connect.mc-game {
+  margin-top: 0;
+  scroll-margin-top: $card-gap;
+}
+
+.mc-page-title {
+  color: $main-color;
+  font-size: 24px;
 }
 
 .mc-card__icon {
@@ -125,12 +133,6 @@ html.mc-map-active .mc-map-close {
 .mc-card__body {
   flex: 1;
   min-width: 0;
-}
-
-.mc-card__world {
-  color: $dim-color;
-  font-size: 12px;
-  margin-bottom: 2px;
 }
 
 .mc-card__title {
@@ -174,12 +176,6 @@ html.mc-map-active .mc-map-close {
 
 .mc-card__sep {
   opacity: 0.5;
-}
-
-.mc-state {
-  color: $dim-color;
-  text-align: center;
-  padding: 24px 0;
 }
 
 .mc-plugins {
@@ -343,10 +339,15 @@ a.mc-plugins__card {
   margin-bottom: 8px;
 }
 
-.mc-connect__note-lead {
-  margin: 0 0 10px;
-  color: $dim-color;
+.mc-game__description,
+.mc-connect p {
+  color: $main-color;
   font-size: 14px;
+  line-height: 1.6;
+}
+
+.mc-connect p:last-child {
+  margin-bottom: 0;
 }
 
 .mc-connect__row {
@@ -493,8 +494,7 @@ a.mc-plugins__card {
 }
 
 @media (max-width: 480px) {
-  .mc-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .mc-connect__addr span {
+    font-size: 18px;
   }
 }

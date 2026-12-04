@@ -26,5 +26,8 @@
   desc: "API экономики и прав"
   url: "https://dev.bukkit.org/projects/vault"
 - name: BlueMap
-  desc: "3D-карта мира в браузере"
+  desc: "3D-карта мира выживания"
   url: "https://github.com/BlueMap-Minecraft/BlueMap/releases"
+- name: VanillaFurniture
+  desc: "40 моделей мебели для творческого мира"
+  url: "https://www.spigotmc.org/resources/138482/"

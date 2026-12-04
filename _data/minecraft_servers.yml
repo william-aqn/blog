@@ -1,0 +1,10 @@
+- key: survival
+  id: 3379c088-3ee5-48f8-828d-c1816feb14cd
+  title: Выживание
+  port: 25565
+  version: "26.2"
+- key: creative
+  id: 6321f78c-7b8f-4a67-bdf9-64c69306600d
+  title: Творческий
+  port: 25566
+  version: "26.2"

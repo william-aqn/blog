@@ -8,11 +8,8 @@
   var TRAILING_SLASH = /\/+$/;
   var VALID_ICON = /^(data:image\/|https?:\/\/)/i;
   var VERSION_RE = /\d+(?:\.\d+)+/;
-  var VERSION_ID = 'mc-version';
   var VERSION_WIKI_PREFIX = 'https://ru.minecraft.wiki/w/';
   var VERSION_WIKI_SUFFIX = '_(Java_Edition)';
-  var ADDR_ID = 'mc-addr';
-  var ADDR_LABEL_ID = 'mc-addr-label';
   var COPIED_FEEDBACK_MS = 1500;
   var CSS_COPIED = 'is-copied';
   var CSS_COPY = 'mc-copy';
@@ -26,26 +23,17 @@
 
   var TXT = {
     error: 'Не удалось получить статус',
-    empty: 'Серверы не найдены',
     noConfig: 'Источник данных не настроен',
     online: 'Онлайн',
     starting: 'Запускается…',
     offline: 'Оффлайн',
-    unknown: '—',
     copied: 'Скопировано!'
   };
 
-  var CSS_CARD = 'mc-card';
-  var CSS_ICON = 'mc-card__icon';
-  var CSS_BODY = 'mc-card__body';
-  var CSS_WORLD = 'mc-card__world';
-  var CSS_TITLE = 'mc-card__title';
   var CSS_STATUS = 'mc-card__status';
   var CSS_DOT = 'mc-status-dot';
   var CSS_LABEL = 'mc-status-label';
-  var CSS_META = 'mc-card__meta';
   var CSS_SEP = 'mc-card__sep';
-  var CSS_STATE = 'mc-state';
   var CSS_ONLINE = 'is-online';
   var CSS_STARTING = 'is-starting';
   var CSS_OFFLINE = 'is-offline';
@@ -56,9 +44,8 @@
   var box = document.getElementById(SERVERS_ID);
   if (!box) return;
 
-  var defaultIcon = root.getAttribute('data-default-icon') || '';
+  var cards = Array.prototype.slice.call(box.querySelectorAll('[data-server-id]'));
 
-  initCopy();
   initCopyButtons();
   initMap();
 
@@ -68,18 +55,10 @@
     return;
   }
 
-  function clearBox() {
-    while (box.firstChild) {
-      box.removeChild(box.firstChild);
-    }
-  }
-
   function setState(text) {
-    clearBox();
-    var p = document.createElement('p');
-    p.className = CSS_STATE;
-    p.textContent = text;
-    box.appendChild(p);
+    cards.forEach(function (card) {
+      card.querySelector('.mc-card__meta').textContent = text;
+    });
   }
 
   // Crafty при недоступном сервере отдаёт строку "False" / null вместо данных — считаем это «нет значения».
@@ -124,43 +103,19 @@
     return wrap;
   }
 
-  function createCard(server) {
-    var card = document.createElement('div');
-    card.className = CSS_CARD;
-
-    var iconSrc = (server.icon && VALID_ICON.test(server.icon)) ? server.icon : defaultIcon;
-    if (iconSrc) {
-      var img = document.createElement('img');
-      img.className = CSS_ICON;
-      img.src = iconSrc;
-      img.alt = '';
-      card.appendChild(img);
+  function updateCard(card, server) {
+    var meta = card.querySelector('.mc-card__meta');
+    if (!server) {
+      meta.textContent = TXT.error;
+      return;
     }
-
-    var body = document.createElement('div');
-    body.className = CSS_BODY;
-
-    var desc = cleanStr(server.desc);
-    var world = cleanStr(server.world_name);
+    var icon = card.querySelector('.mc-card__icon');
+    if (server.icon && VALID_ICON.test(server.icon) && icon.getAttribute('src') !== server.icon) {
+      icon.src = server.icon;
+    }
     var version = cleanStr(server.version);
-    var running = truthy(server.running);
-    var state = running ? (version !== '' ? 'online' : 'starting') : 'offline';
-    var titleText = desc || world || TXT.unknown;
-
-    if (world && world !== titleText) {
-      var worldEl = document.createElement('div');
-      worldEl.className = CSS_WORLD;
-      worldEl.textContent = world;
-      body.appendChild(worldEl);
-    }
-
-    var title = document.createElement('div');
-    title.className = CSS_TITLE;
-    title.textContent = titleText;
-    body.appendChild(title);
-
-    var meta = document.createElement('div');
-    meta.className = CSS_META;
+    var state = truthy(server.running) ? (version ? 'online' : 'starting') : 'offline';
+    meta.textContent = '';
     meta.appendChild(createStatus(state));
 
     var max = Number(server.max) || 0;
@@ -177,14 +132,10 @@
       meta.appendChild(seg);
     });
 
-    body.appendChild(meta);
-
-    card.appendChild(body);
-    return card;
+    updateVersion(card.querySelector('.mc-version-link'), version);
   }
 
-  function updateVersion(rawVersion) {
-    var el = document.getElementById(VERSION_ID);
+  function updateVersion(el, rawVersion) {
     if (!el) return;
     var clean = cleanStr(rawVersion);
     if (clean === '') return;                 // нет данных (сервер не опрошен) — оставляем дефолт
@@ -217,32 +168,23 @@
     });
   }
 
-  function initCopy() {
-    var btn = document.getElementById(ADDR_ID);
-    var label = document.getElementById(ADDR_LABEL_ID);
-    if (!btn) return;
-    var original = label ? label.textContent : '';
-    btn.addEventListener('click', function () {
-      copyText(btn.textContent.trim()).then(function () {
-        if (!label) return;
-        label.textContent = TXT.copied;
-        label.classList.add(CSS_COPIED);
-        setTimeout(function () {
-          label.textContent = original;
-          label.classList.remove(CSS_COPIED);
-        }, COPIED_FEEDBACK_MS);
-      }).catch(function () {});
-    });
-  }
-
-  // Обобщённое копирование для любых кнопок .mc-copy (адреса голосовых серверов и т.п.).
   function initCopyButtons() {
-    var buttons = document.querySelectorAll('.' + CSS_COPY);
+    var buttons = root.querySelectorAll('.' + CSS_COPY);
     Array.prototype.forEach.call(buttons, function (btn) {
+      var card = btn.closest('[data-server-id]');
+      var label = card && card.querySelector('.mc-connect__addr-label');
+      var original = label && label.textContent;
+      var feedback = label || btn;
+      var timeout;
       btn.addEventListener('click', function () {
         copyText((btn.getAttribute('data-copy') || btn.textContent).trim()).then(function () {
-          btn.classList.add(CSS_COPIED);
-          setTimeout(function () { btn.classList.remove(CSS_COPIED); }, COPIED_FEEDBACK_MS);
+          clearTimeout(timeout);
+          if (label) label.textContent = TXT.copied;
+          feedback.classList.add(CSS_COPIED);
+          timeout = setTimeout(function () {
+            feedback.classList.remove(CSS_COPIED);
+            if (label) label.textContent = original;
+          }, COPIED_FEEDBACK_MS);
         }).catch(function () {});
       });
     });
@@ -289,18 +231,14 @@
 
   function render(json) {
     var list = json && json.status === 'ok' && json.data ? json.data : null;
-    if (!list) {
+    if (!Array.isArray(list)) {
       setState(TXT.error);
       return;
     }
-    if (!list.length) {
-      setState(TXT.empty);
-      return;
-    }
-    updateVersion(list[0].version);
-    clearBox();
-    list.forEach(function (server) {
-      box.appendChild(createCard(server));
+    var byId = Object.create(null);
+    list.forEach(function (server) { byId[server.id] = server; });
+    cards.forEach(function (card) {
+      updateCard(card, byId[card.getAttribute('data-server-id')]);
     });
   }
 
@@ -312,10 +250,7 @@
       })
       .then(render)
       .catch(function () {
-        // Транзиентную ошибку не показываем поверх уже отрисованных серверов.
-        if (!box.querySelector('.' + CSS_CARD)) {
-          setState(TXT.error);
-        }
+        setState(TXT.error);
       });
   }
 
