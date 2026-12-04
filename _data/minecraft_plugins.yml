@@ -31,3 +31,14 @@
 - name: VanillaFurniture
   desc: "40 моделей мебели для творческого мира"
   url: "https://www.spigotmc.org/resources/138482/"
+- name: MyFurniture
+  desc: "277 моделей декора на творческом сервере"
+  url: "https://modrinth.com/plugin/myfurniture"
+- name: CrimsonDecor
+  desc: "Каталог /decor для игроков творческого мира"
+- name: ExecutableItems
+  desc: "Предметы MyFurniture для установки мебели"
+  url: "https://modrinth.com/plugin/executableitems"
+- name: SCore
+  desc: "Библиотека MyFurniture и ExecutableItems"
+  url: "https://modrinth.com/plugin/score"
