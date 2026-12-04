@@ -35,7 +35,8 @@
   desc: "277 моделей декора на творческом сервере"
   url: "https://modrinth.com/plugin/myfurniture"
 - name: CrimsonDecor
-  desc: "Каталог /decor для игроков творческого мира"
+  desc: "Как брать мебель через /decor"
+  url: "#decor"
 - name: ExecutableItems
   desc: "Предметы MyFurniture для установки мебели"
   url: "https://modrinth.com/plugin/executableitems"

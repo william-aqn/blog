@@ -331,6 +331,10 @@ a.mc-plugins__card {
 .mc-connect__note {
   padding: 14px;
   border: 1px dashed $card-border;
+
+  & + & {
+    margin-top: $card-gap;
+  }
 }
 
 .mc-connect__note-title {
