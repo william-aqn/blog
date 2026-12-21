@@ -37,3 +37,8 @@ tags: vps hosting promo
 | `XCRM-1Y5P` | **5%** | 1 год |
 | `XCRM-3M20P` | **20%** | 3 месяца |
 
+## Sprintbox
+
+Пока самый дешёвый вариант 140 рублей за VPS в месяц
+- [Sprintbox](https://sprintbox.ru/s45343)
+- [Sprinthost](https://sprinthost.ru/s45343)
