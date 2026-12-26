@@ -8,7 +8,10 @@ llms: true
 
 # Кодинг без цензуры или локальный стенд для ИИ агентов
 
-_Однажды Клод отказал на сайте поставить галочку..._ Устанавливаем [OpenCode](https://opencode.ai), [подключаем провайдера](https://openscale.so/setup/opencode) из [openscale.so](https://openscale.so), там дешёвые цены на дипсик + есть редакция без цензуры [deepseek-v4.1-flash-abliterated](https://openscale.so/models/deepseek-v4.1-flash-abliterated)
+_Однажды Клод отказал на сайте поставить галочку..._
+![Клод не хочет](/assets/blog/paseo/answer1.png)
+
+Устанавливаем [OpenCode](https://opencode.ai), [подключаем провайдера](https://openscale.so/setup/opencode) из [openscale.so](https://openscale.so), там дешёвые цены на дипсик + есть редакция без цензуры [deepseek-v4.1-flash-abliterated](https://openscale.so/models/deepseek-v4.1-flash-abliterated)
 
 ![Клод не хочет, дипсик рабоатет](/assets/blog/paseo/claude-deepseek.jpg)
 
@@ -16,6 +19,8 @@ _Однажды Клод отказал на сайте поставить га�
 
 ![Выбор модели в Paseo: у OpenCode подключены DeepSeek V4.1 Flash, GLM 5.3 Flash и GLM 5.3 в версиях Abliterated](/assets/blog/paseo/opencode-abliterated-models.png)
 
-Потом подключаем [аддон для Paseo]({% post_url 2026-12-26-paseo-opencode-browse-chrome %}), чтобы агент пользовался нормальным браузером и не ловил моральные и физические блоки от различных сайтов.
+Потом подключаем [аддон для Paseo]({% post_url 2026-12-26-paseo-opencode-browse-chrome %}), чтобы агент пользовался нормальным браузером и не ловил моральные и физические блоки от различных сайтов и запросов.
+
+![Дипсик еретичный - сделал](/assets/blog/paseo/answer2.png)
 
 p.s. А если хочется совсем локально, без облака - вот как [запустить Gemma 4 heretic через Ollama]({% post_url 2026-06-17-run-gemma4-heretic-locally %}).
