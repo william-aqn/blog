@@ -4,6 +4,7 @@ title: "Кодинг без цензуры или локальный стенд 
 description: "Heretic, abliterated, Ollama, DeepSeek, Paseo, OpenCode"
 tags: heretic abliterated ollama deepseek paseo opencode
 llms: true
+llms_description: "Стенд для ИИ-агентов с моделью без цензуры: OpenCode с DeepSeek V4.1 Flash Abliterated через openscale.so, Paseo для управления Claude Code, Codex и OpenCode с ПК и телефона, плагин для обычного Chrome. Локальная альтернатива - Gemma 4 heretic в Ollama."
 ---
 
 # Кодинг без цензуры или локальный стенд для ИИ агентов
@@ -13,7 +14,7 @@ _Однажды Клод отказал на сайте поставить га�
 
 Устанавливаем [OpenCode](https://opencode.ai), [подключаем провайдера](https://openscale.so/setup/opencode) из [openscale.so](https://openscale.so), там дешёвые цены на дипсик + есть редакция без цензуры [deepseek-v4.1-flash-abliterated](https://openscale.so/models/deepseek-v4.1-flash-abliterated)
 
-![Клод не хочет, дипсик рабоатет](/assets/blog/paseo/claude-deepseek.jpg)
+![Клод не хочет, дипсик работает](/assets/blog/paseo/claude-deepseek.jpg)
 
 А ещё поверх накатываем [Paseo](https://paseo.sh) - это очень удобный оркестратор для агентов, которые установлены на ПК. Т.е. клод, жпт, опенкод - можно в рамках одной сессии или разных просто переключаться между ними, и это не апи использование, а подписочное из клода/жпт - агенты будут запускаться, как будто в **Claude Code** или **Codex** вы работаете + сразу удалённое управление через [Tailscale](https://github.com/LiuTangLei/tailscale-awg-installer) или публичный или собственный шлюз наружу + мобильное приложение, через которое спокойно можно управлять агентами с удалённого сервера, без опасений, что провайдер забанит, если вдруг ему сеть не понравится.
 

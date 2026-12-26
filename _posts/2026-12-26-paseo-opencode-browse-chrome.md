@@ -1,9 +1,10 @@
 ---
 layout: post
 title: "Paseo - Управление хромом через еретичную модель"
-description: "Обычных хром под контролем еретичной модели"
+description: "Обычный хром под контролем еретичной модели"
 tags: ai agent paseo opencode chrome captcha
 llms: true
+llms_description: "Плагин Chrome via OpenCode Browse для Paseo: ИИ-агенты работают в обычном Chrome с вашими входами на сайты. Установка и обновление ветки abliterated, где агент ждёт, пока капчу решит расширение 2Captcha, настройка расширения и риски для аккаунта."
 ---
 
 # Paseo - Управление хромом через еретичную модель
