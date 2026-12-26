@@ -16,7 +16,7 @@ llms: true
 
 ![Агент в Paseo спрашивает, можно ли открыть example.com в Chrome](/assets/blog/opencode-browse-chrome/question.png)
 
-## Надоело разгадывать за агента капчу?
+## Надоело разгадывать капчу, которую агент отказывается решать?
 
 Идём на ветку [abliterated](https://github.com/william-aqn/paseo-plugin-opencode-browse-chrome-plugin/tree/abliterated) - тут агенту сказано подождать, пока капчу решит расширение в Chrome, и перечитать страницу.
 
