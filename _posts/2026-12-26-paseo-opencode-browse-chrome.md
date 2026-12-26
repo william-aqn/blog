@@ -34,7 +34,7 @@ paseo plugin update opencode-browse-chrome --ref abliterated
 
 Ставим аддон в хром [Captcha Solver](https://chromewebstore.google.com/detail/captcha-solver-auto-recog/ifibfemgeogfhoebkmokieepdoobkbpo). В описании заявлены reCAPTCHA V2 и V3, Cloudflare Turnstile, GeeTest, Yandex Smart Captcha и другие.
 
-Регаемся в [2Captcha](https://2captcha.com/auth/register/?from=28723134) и пополняем баланс.
+Регаемся в [2Captcha](https://2captcha.com/auth/register/?from=28726669) и пополняем баланс.
 Не забыть в настройках аддона включить «Решать автоматически». Без этого расширение только добавит на страницу кнопку «решить с 2Captcha».
 
 ## О чём помнить
